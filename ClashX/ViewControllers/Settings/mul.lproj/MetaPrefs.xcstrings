@@ -314,25 +314,25 @@
       }
     },
     "N2a-mI-oqd.title" : {
-      "comment" : "Class = \"NSTextFieldCell\"; title = \"Tun DNS:\"; ObjectID = \"N2a-mI-oqd\";",
+      "comment" : "Class = \"NSButtonCell\"; title = \"Override system DNS in TUN\"; ObjectID = \"N2a-mI-oqd\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Tun DNS:"
+            "value" : "Override system DNS in TUN"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tun DNS："
+            "value" : "TUN 模式下覆盖系统 DNS"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "TUN DNS："
+            "value" : "TUN 模式下覆寫系統 DNS"
           }
         }
       }

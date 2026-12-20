@@ -29,6 +29,13 @@ class MetaPrefsViewController: NSViewController {
 		MenuItemFactory.hideUnselectable = newState.rawValue
 	}
 	
+	@IBOutlet var overrideSystemDNSButton: NSButton!
+	@IBAction func overrideSystemDNSChanged(_ sender: NSButton) {
+		ConfigManager.overrideSystemDNSForTun = sender.state == .on
+		tunDNSTextField.isEnabled = ConfigManager.overrideSystemDNSForTun
+		updateNeedsRestart()
+	}
+
 	@IBOutlet var tunDNSTextField: NSTextField!
 	@IBAction func tunDNSChanged(_ sender: NSTextField) {
 		let ds = sender.stringValue
@@ -137,6 +144,8 @@ class MetaPrefsViewController: NSViewController {
 		// Meta Setting
 		hideUnselectableButton.state = .init(rawValue: MenuItemFactory.hideUnselectable)
 		
+		overrideSystemDNSButton.state = ConfigManager.overrideSystemDNSForTun ? .on : .off
+		tunDNSTextField.isEnabled = ConfigManager.overrideSystemDNSForTun
 		tunDNSTextField.placeholderString = ConfigManager.defaultTunDNS
 		tunDNSTextField.stringValue = ConfigManager.metaTunDNS
 		tunDNSTextField.delegate = self
@@ -210,6 +219,7 @@ class MetaPrefsViewController: NSViewController {
 	
 	func takePrefsSnapshot() -> [String] {
 		[
+			"\(ConfigManager.overrideSystemDNSForTun)",
 			ConfigManager.metaTunDNS,
             ConfigManager.webDashboard.rawValue,
 			"\(ConfigManager.useAlphaCore)"
