@@ -69,6 +69,11 @@ final class ProxyManager: NSObject {
         return runtimeState.systemProxyActive || runtimeState.tunActive
     }
 
+    // Apply DNS preferences on restart. The helper needs the same address
+    // when restoring saved DNS as it used when applying the override.
+    private let overrideSystemDNSForTun = ConfigManager.overrideSystemDNSForTun
+    private let tunDNS = ConfigManager.metaTunDNS
+
     // MARK: - Initialization
 
     private override init() {
@@ -379,12 +384,15 @@ final class ProxyManager: NSObject {
         let generation = tunApplyGeneration
         Logger.log("applyTunOnKernel enabled=\(enabled) generation=\(generation)")
         await ApiRequest.updateTun(enable: enabled)
+        // UpdateTun controls only the helper's DNS override. Sending false also
+        // restores any saved settings after an unclean exit.
+        let overrideDNS = enabled && overrideSystemDNSForTun
         do {
             try await PrivilegedHelperManager.shared.request(
-                ProxyConfigHelperMessages.UpdateTun(state: enabled, dns: ConfigManager.metaTunDNS))
-            Logger.log("UpdateTun(\(enabled)) done")
+                ProxyConfigHelperMessages.UpdateTun(state: overrideDNS, dns: tunDNS))
+            Logger.log("UpdateTun(\(overrideDNS)) done")
         } catch {
-            Logger.log("UpdateTun(\(enabled)) failed: \(error.localizedDescription)", level: .warning)
+            Logger.log("UpdateTun(\(overrideDNS)) failed: \(error.localizedDescription)", level: .warning)
         }
         // Discard stale completion — a newer applyTunOnKernel already ran.
         guard generation == tunApplyGeneration else { return false }
@@ -397,7 +405,7 @@ final class ProxyManager: NSObject {
         Logger.log("disableTunForTermination, generation \(tunApplyGeneration)")
         do {
             try await PrivilegedHelperManager.shared.request(
-                ProxyConfigHelperMessages.UpdateTun(state: false, dns: ConfigManager.metaTunDNS))
+                ProxyConfigHelperMessages.UpdateTun(state: false, dns: tunDNS))
             Logger.log("UpdateTun(false) done")
         } catch {
             Logger.log("UpdateTun(false) failed: \(error.localizedDescription)", level: .warning)

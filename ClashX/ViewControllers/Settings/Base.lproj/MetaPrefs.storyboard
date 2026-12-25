@@ -52,18 +52,20 @@
                                                         </gridCell>
                                                         <gridCell row="26k-bz-8yg" column="UPL-cT-NLz" headOfMergedCell="2mv-OU-fSM" id="vNI-Dq-n1X"/>
                                                         <gridCell row="xtF-Ze-hcM" column="MDQ-YN-zJd" id="1fK-KG-TIa">
-                                                            <textField key="contentView" focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="Syy-v6-wb3">
-                                                                <rect key="frame" x="-2" y="30" width="61" height="16"/>
-                                                                <textFieldCell key="cell" lineBreakMode="clipping" title="Tun DNS:" id="N2a-mI-oqd">
+                                                            <button key="contentView" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="Syy-v6-wb3">
+                                                                <rect key="frame" x="0.0" y="30" width="195" height="16"/>
+                                                                <buttonCell key="cell" type="check" title="Override system DNS in TUN" bezelStyle="regularSquare" imagePosition="left" inset="2" id="N2a-mI-oqd">
+                                                                    <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
                                                                     <font key="font" metaFont="system"/>
-                                                                    <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
-                                                                    <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
-                                                                </textFieldCell>
-                                                            </textField>
+                                                                </buttonCell>
+                                                                <connections>
+                                                                    <action selector="overrideSystemDNSChanged:" target="bU7-R8-ocO" id="NNh-8k-4wG"/>
+                                                                </connections>
+                                                            </button>
                                                         </gridCell>
                                                         <gridCell row="xtF-Ze-hcM" column="UPL-cT-NLz" id="vDS-hM-vrm">
                                                             <textField key="contentView" focusRingType="none" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="YuJ-wO-puO">
-                                                                <rect key="frame" x="77" y="26" width="180" height="24"/>
+                                                                <rect key="frame" x="215" y="26" width="180" height="24"/>
                                                                 <constraints>
                                                                     <constraint firstAttribute="width" constant="180" id="ijg-Ja-v3G"/>
                                                                 </constraints>
@@ -80,7 +82,7 @@
                                                         <gridCell row="PIc-Wv-hxH" column="MDQ-YN-zJd" id="H9O-ll-Z6U"/>
                                                         <gridCell row="PIc-Wv-hxH" column="UPL-cT-NLz" id="D61-lb-gFK">
                                                             <textField key="contentView" focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="uyA-iw-5fY">
-                                                                <rect key="frame" x="75" y="0.0" width="166" height="14"/>
+                                                                <rect key="frame" x="213" y="0.0" width="166" height="14"/>
                                                                 <textFieldCell key="cell" lineBreakMode="clipping" title="Use local DNS (recommended)" id="4Zp-vS-Add">
                                                                     <font key="font" metaFont="smallSystem"/>
                                                                     <color key="textColor" name="secondaryLabelColor" catalog="System" colorSpace="catalog"/>
@@ -337,6 +339,7 @@
                         <outlet property="hideUnselectableButton" destination="Wig-IX-1hV" id="9dI-B3-Tbe"/>
                         <outlet property="restartTextField" destination="TTD-4f-gyL" id="gDw-gY-aSm"/>
                         <outlet property="showAlphaButton" destination="UWj-Su-skJ" id="v29-ZT-4mA"/>
+                        <outlet property="overrideSystemDNSButton" destination="Syy-v6-wb3" id="v6k-NR-MfW"/>
                         <outlet property="tunDNSTextField" destination="YuJ-wO-puO" id="4xw-eF-vnz"/>
                         <outlet property="updateButton" destination="SRr-f9-XRY" id="suh-eD-eh8"/>
                         <outlet property="updateProgressIndicator" destination="ZLW-Hh-cDO" id="Ojv-7K-OyZ"/>

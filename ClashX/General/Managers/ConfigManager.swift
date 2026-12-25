@@ -95,6 +95,11 @@ class ConfigManager {
 
     // MARK: - Preferences
 
+    static var overrideSystemDNSForTun: Bool {
+        get { UserDefaults.standard.object(forKey: "overrideSystemDNSForTun") as? Bool ?? true }
+        set { UserDefaults.standard.set(newValue, forKey: "overrideSystemDNSForTun") }
+    }
+
     static let defaultTunDNS = "8.8.8.8"
 	
 	static var metaTunDNS: String = UserDefaults.standard.object(forKey: "metaTunDNS") as? String ?? defaultTunDNS {
