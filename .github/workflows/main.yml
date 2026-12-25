@@ -9,7 +9,7 @@ jobs:
   build:
     runs-on: xcode-27
     env:
-      MIHOMO_TAG: v1.19.35
+      MIHOMO_TAG: v1.19.36
       GH_TOKEN: ${{ github.token }}
       
     steps:
